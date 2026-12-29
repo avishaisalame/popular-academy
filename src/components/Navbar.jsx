@@ -18,7 +18,7 @@ export default function Navbar() {
   return (
     <header className="minimal-header">
       <Link to="/" className="minimal-brand">
-        POPULAR PHOTOGRAPHY
+        POPULAR ACADEMY
       </Link>
 
       <a href="#access" className="minimal-link" onClick={handleAccessClick}>
