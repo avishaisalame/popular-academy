@@ -330,16 +330,56 @@ input {
   font-size: clamp(1.26rem, 1.7vw, 1.48rem);
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
   padding: 10px 14px;
   transition: color 0.35s var(--ease-regal), opacity 0.35s ease;
   cursor: pointer;
 }
 
+.hero-float-link::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 7px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.55);
+  animation: linkBreath 3.8s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+
+.float-academy::after {
+  animation-delay: 0.6s;
+}
+
+.float-israel::after {
+  animation-delay: 1.2s;
+}
+
+.float-contact::after {
+  animation-delay: 1.8s;
+}
+
+@keyframes linkBreath {
+  0%,
+  100% {
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
 .hero-float-link:hover,
 .hero-float-link:focus-visible {
   color: #ffffff;
+}
+
+.hero-float-link:hover::after,
+.hero-float-link:focus-visible::after {
+  opacity: 0.95;
+  animation: none;
 }
 
 .float-popular {
@@ -479,7 +519,7 @@ input {
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  filter: grayscale(100%) contrast(1.12) brightness(0.84) blur(2.2px);
+  filter: grayscale(100%) contrast(1.1) brightness(0.72) blur(2.2px);
   transform: scale(1.02);
   pointer-events: none;
   user-select: none;
@@ -489,16 +529,15 @@ input {
   position: absolute;
   z-index: 8;
   inset-inline: 0;
-  padding: 56px clamp(24px, 7%, 48px);
-  background: linear-gradient(
-    180deg,
-    rgba(7, 7, 7, 0) 0%,
-    rgba(7, 7, 7, 0.72) 28%,
-    rgba(7, 7, 7, 0.72) 72%,
+  padding: 96px clamp(24px, 7%, 48px);
+  background: radial-gradient(
+    ellipse 95% 65% at 50% 50%,
+    rgba(7, 7, 7, 0.36) 0%,
+    rgba(7, 7, 7, 0.16) 55%,
     rgba(7, 7, 7, 0) 100%
   );
   color: #ffffff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.85);
   display: flex;
   flex-direction: column;
   gap: 10px;
