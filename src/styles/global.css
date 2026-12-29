@@ -519,7 +519,7 @@ input {
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  filter: grayscale(100%) contrast(1.1) brightness(0.72) blur(2.2px);
+  filter: grayscale(100%) contrast(1.08) brightness(0.62) blur(2.2px);
   transform: scale(1.02);
   pointer-events: none;
   user-select: none;
@@ -529,15 +529,10 @@ input {
   position: absolute;
   z-index: 8;
   inset-inline: 0;
-  padding: 96px clamp(24px, 7%, 48px);
-  background: radial-gradient(
-    ellipse 95% 65% at 50% 50%,
-    rgba(7, 7, 7, 0.36) 0%,
-    rgba(7, 7, 7, 0.16) 55%,
-    rgba(7, 7, 7, 0) 100%
-  );
+  padding: 0 clamp(24px, 7%, 48px);
+  background: none;
   color: #ffffff;
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.85);
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.75);
   display: flex;
   flex-direction: column;
   gap: 10px;

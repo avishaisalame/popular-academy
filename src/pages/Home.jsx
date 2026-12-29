@@ -74,10 +74,9 @@ export default function Home() {
         <div className="focus-frame">
           <img
             src={HERO_PHOTO}
-            alt="POPULAR PHOTOGRAPHY Academy by Your Story Wedd"
+            alt="POPULAR ACADEMY by Your Story Wedd"
             className="focus-frame-photo"
           />
-          <span className="focus-crosshair" aria-hidden="true" />
         </div>
 
         {/* 4 Asymmetric Clickable Links */}
@@ -93,10 +92,6 @@ export default function Home() {
         <a href="#access" onClick={scrollToContact} className="hero-float-link float-contact">
           contact
         </a>
-
-        <div className="focus-scroll-cue" aria-hidden="true">
-          <span className="scroll-whisper" />
-        </div>
       </section>
 
       <section className="motion-section" aria-label="Archive">
