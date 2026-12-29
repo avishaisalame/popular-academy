@@ -230,7 +230,7 @@ input {
 .focus-frame {
   position: relative;
   z-index: 7;
-  width: min(215px, 54vw);
+  width: min(176px, 46vw);
   aspect-ratio: 2 / 3;
   border: 1px solid rgba(255, 255, 255, 0.62);
   overflow: hidden;
@@ -312,23 +312,23 @@ input {
 }
 
 .float-popular {
-  top: 17%;
-  left: 7%;
+  top: 21%;
+  left: 6%;
 }
 
 .float-academy {
-  top: 24%;
-  right: 7%;
+  top: 43%;
+  left: 3%;
 }
 
 .float-israel {
-  top: 74%;
-  left: 8%;
+  top: 53%;
+  right: 5%;
 }
 
 .float-contact {
-  top: 79%;
-  right: 9%;
+  top: 73%;
+  right: 8%;
 }
 
 @media (min-width: 768px) {
@@ -390,8 +390,7 @@ input {
   position: relative;
   width: 100%;
   min-height: 100svh;
-  background:
-    radial-gradient(ellipse 75% 65% at 50% 48%, #262626 0%, #151515 62%, #0a0a0a 100%);
+  background: var(--black);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -469,7 +468,7 @@ input {
 .access-section {
   position: relative;
   min-height: 100svh;
-  background: var(--obsidian);
+  background: var(--black);
   display: flex;
   flex-direction: column;
   align-items: center;
