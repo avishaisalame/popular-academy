@@ -352,17 +352,21 @@ input {
   .float-popular {
     top: 24%;
     left: 20%;
+    right: auto;
   }
   .float-academy {
     top: 46%;
     left: 14%;
+    right: auto;
   }
   .float-israel {
     top: 48%;
+    left: auto;
     right: 17%;
   }
   .float-contact {
     top: 70%;
+    left: auto;
     right: 22%;
   }
 }
