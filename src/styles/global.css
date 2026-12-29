@@ -204,7 +204,7 @@ input {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54% 64%;
+  object-position: center 58%;
   transform: scale(1.06);
   user-select: none;
   pointer-events: none;
@@ -212,22 +212,7 @@ input {
 
 .focus-img-blurred {
   z-index: 1;
-  filter: grayscale(100%) contrast(1.08) brightness(0.72) blur(10px);
-}
-
-.focus-sharp-clip {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  clip-path: inset(
-    calc(50% - var(--box-h) / 2)
-    calc(50% - var(--box-w) / 2)
-  );
-  pointer-events: none;
-}
-
-.focus-img-sharp {
-  filter: grayscale(100%) contrast(1.14) brightness(0.96) blur(0.4px);
+  filter: grayscale(100%) contrast(1.06) brightness(0.62) blur(10px);
 }
 
 .focus-vignette {
@@ -237,32 +222,49 @@ input {
   pointer-events: none;
   background: radial-gradient(
     ellipse 72% 72% at 50% 48%,
-    rgba(0, 0, 0, 0.06) 0%,
-    rgba(0, 0, 0, 0.56) 100%
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.58) 100%
   );
 }
 
 .focus-frame {
-  position: absolute;
+  position: relative;
   z-index: 7;
-  top: 50%;
-  left: 50%;
-  width: var(--box-w);
-  height: var(--box-h);
-  transform: translate(-50%, -50%);
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  pointer-events: none;
+  width: min(215px, 54vw);
+  aspect-ratio: 2 / 3;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 70px rgba(0, 0, 0, 0.38);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  background: #111;
+}
+
+@media (min-width: 768px) {
+  .focus-frame {
+    width: min(275px, 24vw);
+  }
+}
+
+.focus-frame-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  filter: grayscale(100%) contrast(1.1) brightness(0.98);
+  pointer-events: none;
+  user-select: none;
 }
 
 .focus-crosshair {
   position: relative;
+  z-index: 2;
   width: 18px;
   height: 18px;
-  opacity: 0.75;
+  opacity: 0.72;
 }
 
 .focus-crosshair::before,
@@ -327,41 +329,41 @@ input {
 }
 
 .float-popular {
-  top: 21%;
+  top: 17%;
   left: 7%;
 }
 
 .float-academy {
-  top: 43%;
-  left: 3%;
+  top: 24%;
+  right: 7%;
 }
 
 .float-israel {
-  top: 53%;
-  right: 5%;
+  top: 74%;
+  left: 8%;
 }
 
 .float-contact {
-  top: 73%;
+  top: 79%;
   right: 9%;
 }
 
 @media (min-width: 768px) {
   .float-popular {
     top: 24%;
-    left: 22%;
+    left: 20%;
   }
   .float-academy {
-    top: 45%;
-    left: 15%;
+    top: 46%;
+    left: 14%;
   }
   .float-israel {
     top: 48%;
-    right: 19%;
+    right: 17%;
   }
   .float-contact {
-    top: 68%;
-    right: 24%;
+    top: 70%;
+    right: 22%;
   }
 }
 
@@ -412,34 +414,49 @@ input {
 
 .motion-figure-wrap {
   position: relative;
-  width: min(860px, 94vw);
-  height: min(76vh, 720px);
+  width: min(520px, 88vw);
+  aspect-ratio: 2 / 3;
+  max-height: 78svh;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.16);
 }
 
-.motion-blur-photo {
+.motion-blur-echo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  filter: url(#motion-blur-x) grayscale(100%) contrast(1.55) brightness(0.6);
-  -webkit-mask-image: radial-gradient(ellipse 56% 64% at 50% 52%, #000 40%, transparent 86%);
-  mask-image: radial-gradient(ellipse 56% 64% at 50% 52%, #000 40%, transparent 86%);
-  transform: scale(1.08);
+  filter: grayscale(100%) contrast(1.2) blur(10px);
+  transform: scale(1.06) translateX(14px);
+  opacity: 0.38;
+  pointer-events: none;
+  user-select: none;
+}
+
+.motion-blur-photo {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  filter: grayscale(100%) contrast(1.12) brightness(0.84) blur(2.2px);
+  transform: scale(1.02);
   pointer-events: none;
   user-select: none;
 }
 
 .motion-archive-text {
-  position: relative;
+  position: absolute;
   z-index: 8;
-  width: min(350px, 80vw);
+  width: min(330px, 80%);
   color: #ffffff;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.72);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.85);
   display: flex;
   flex-direction: column;
   gap: 8px;

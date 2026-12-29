@@ -63,17 +63,8 @@ export default function Home() {
 
   return (
     <main id="main-content">
-      {/* SVG Filter for Horizontal Motion Blur */}
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-        <defs>
-          <filter id="motion-blur-x" x="-20%" y="-10%" width="140%" height="120%">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="22 1.2" />
-          </filter>
-        </defs>
-      </svg>
-
       {/* ================================================================
-          ACT I — OPENING SCREEN: DEEPLY BLURRED + SOFT-FOCUS RECTANGLE
+          ACT I — OPENING SCREEN: FULL EDITORIAL PORTRAIT OVER BLURRED BACKDROP
          ================================================================ */}
       <section className="focus-hero" aria-label="Opening">
         <img
@@ -83,19 +74,16 @@ export default function Home() {
           className="focus-img-layer focus-img-blurred"
         />
 
-        <div className="focus-sharp-clip">
-          <img
-            src={HERO_PHOTO}
-            alt="POPULAR Academy of Photography by Your Story Wedd"
-            className="focus-img-layer focus-img-sharp"
-          />
-        </div>
-
         <div className="focus-vignette" />
         <div className="film-grain" />
 
-        <div className="focus-frame" aria-hidden="true">
-          <span className="focus-crosshair" />
+        <div className="focus-frame">
+          <img
+            src={HERO_PHOTO}
+            alt="POPULAR PHOTOGRAPHY Academy by Your Story Wedd"
+            className="focus-frame-photo"
+          />
+          <span className="focus-crosshair" aria-hidden="true" />
         </div>
 
         {/* 4 Asymmetric Clickable Links */}
@@ -118,7 +106,7 @@ export default function Home() {
       </section>
 
       {/* ================================================================
-          ACT II — MOTION-BLUR ARCHIVE ON MISTY SILVER CANVAS
+          ACT II — SOFT MOTION ARCHIVE ON MISTY SILVER CANVAS
          ================================================================ */}
       <section className="motion-section" aria-label="Archive">
         <div className="film-grain" style={{ opacity: 0.16 }} />
@@ -126,7 +114,13 @@ export default function Home() {
         <div className="motion-figure-wrap">
           <img
             src={MOTION_PHOTO}
-            alt="Motion blurred monochrome wedding silhouette"
+            alt=""
+            aria-hidden="true"
+            className="motion-blur-echo"
+          />
+          <img
+            src={MOTION_PHOTO}
+            alt="POPULAR Academy — Couple in Stone Archway"
             className="motion-blur-photo"
           />
 
