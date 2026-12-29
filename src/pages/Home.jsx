@@ -62,21 +62,15 @@ export default function Home() {
   };
 
   return (
-    <main id="main-content">
-      {/* ================================================================
-          ACT I — OPENING SCREEN: FULL EDITORIAL PORTRAIT OVER BLURRED BACKDROP
-         ================================================================ */}
-      <section className="focus-hero" aria-label="Opening">
-        <img
-          src={HERO_PHOTO}
-          alt=""
-          aria-hidden="true"
-          className="focus-img-layer focus-img-blurred"
-        />
-
+    <main id="main-content" className="unified-stage">
+      {/* One seamless fixed blurred monochrome canvas across the entire site */}
+      <div className="unified-backdrop" aria-hidden="true">
+        <img src={HERO_PHOTO} alt="" className="unified-backdrop-img" />
         <div className="focus-vignette" />
         <div className="film-grain" />
+      </div>
 
+      <section className="focus-hero" aria-label="Opening">
         <div className="focus-frame">
           <img
             src={HERO_PHOTO}
@@ -105,14 +99,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================================================================
-          ACT II — SOFT MOTION ARCHIVE ON MISTY SILVER CANVAS
-         ================================================================ */}
       <section className="motion-section" aria-label="Archive">
-        <img src={MOTION_PHOTO} alt="" aria-hidden="true" className="motion-bg-blur" />
-        <div className="focus-vignette" />
-        <div className="film-grain" style={{ opacity: 0.24 }} />
-
         <div className="motion-figure-wrap">
           <img
             src={MOTION_PHOTO}
@@ -144,18 +131,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================================================================
-          ACT III (FINAL) — PRIVATE ACCESS / LEAVE DETAILS ONLY
-         ================================================================ */}
       <section className="access-section" id="access" aria-label="Private Application">
-        <img
-          src={MOTION_PHOTO}
-          alt=""
-          aria-hidden="true"
-          className="access-bg-blur"
-        />
-        <div className="film-grain" style={{ opacity: 0.26 }} />
-
         <div className="access-card">
           <p className="access-eyebrow">JANUARY 2027 — COHORT 01</p>
           <h2 className="access-title">Private Application</h2>
