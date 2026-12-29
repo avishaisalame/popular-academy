@@ -21,6 +21,9 @@ export default function Academy() {
         </ul>
 
         <div className="regal-actions">
+          <Link to="/courses" className="regal-btn">
+            OUR COURSES
+          </Link>
           <Link to="/#access" className="regal-btn">
             REQUEST ACCESS
           </Link>

@@ -21,9 +21,14 @@ export default function Navbar() {
         POPULAR ACADEMY
       </Link>
 
-      <a href="#access" className="minimal-link" onClick={handleAccessClick}>
-        ACCESS
-      </a>
+      <nav className="minimal-nav" aria-label="Primary">
+        <Link to="/courses" className="minimal-link">
+          COURSES
+        </Link>
+        <a href="#access" className="minimal-link" onClick={handleAccessClick}>
+          ACCESS
+        </a>
+      </nav>
     </header>
   );
 }
