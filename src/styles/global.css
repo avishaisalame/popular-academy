@@ -89,7 +89,7 @@ a {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid var(--sand);
+  outline: 1px solid rgba(255, 255, 255, 0.55);
   outline-offset: 3px;
 }
 
@@ -254,7 +254,8 @@ input {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  filter: grayscale(100%) contrast(1.1) brightness(0.98);
+  filter: grayscale(100%) contrast(1.1) brightness(0.96) blur(1.1px);
+  transform: scale(1.02);
   pointer-events: none;
   user-select: none;
 }
@@ -290,7 +291,7 @@ input {
   transform: translateX(-50%);
 }
 
-/* Asymmetric Organic Clickable Regal Links — Stronger Legibility */
+/* Asymmetric Organic Clickable Regal Links — Pure Monochrome, No Lines */
 .hero-float-link {
   position: absolute;
   z-index: 12;
@@ -298,34 +299,16 @@ input {
   font-size: clamp(1.26rem, 1.7vw, 1.48rem);
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(255, 255, 255, 0.86);
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
   padding: 10px 14px;
   transition: color 0.35s var(--ease-regal), opacity 0.35s ease;
   cursor: pointer;
 }
 
-.hero-float-link::after {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 6px;
-  height: 1px;
-  background: var(--sand);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s var(--ease-regal);
-}
-
 .hero-float-link:hover,
 .hero-float-link:focus-visible {
   color: #ffffff;
-}
-
-.hero-float-link:hover::after,
-.hero-float-link:focus-visible::after {
-  transform: scaleX(1);
 }
 
 .float-popular {
@@ -408,7 +391,7 @@ input {
   width: 100%;
   min-height: 100svh;
   background:
-    radial-gradient(ellipse 80% 70% at 50% 48%, #f4f3f0 0%, #e4e3df 65%, #d6d5d0 100%);
+    radial-gradient(ellipse 75% 65% at 50% 48%, #262626 0%, #151515 62%, #0a0a0a 100%);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -418,14 +401,15 @@ input {
 
 .motion-figure-wrap {
   position: relative;
-  width: min(520px, 88vw);
+  width: min(500px, 86vw);
   aspect-ratio: 2 / 3;
   max-height: 78svh;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.65);
 }
 
 .motion-blur-echo {
