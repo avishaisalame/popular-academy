@@ -109,7 +109,9 @@ export default function Home() {
           ACT II — SOFT MOTION ARCHIVE ON MISTY SILVER CANVAS
          ================================================================ */}
       <section className="motion-section" aria-label="Archive">
-        <div className="film-grain" style={{ opacity: 0.16 }} />
+        <img src={MOTION_PHOTO} alt="" aria-hidden="true" className="motion-bg-blur" />
+        <div className="focus-vignette" />
+        <div className="film-grain" style={{ opacity: 0.24 }} />
 
         <div className="motion-figure-wrap">
           <img
