@@ -145,7 +145,7 @@ export default function Courses() {
               </Link>
               <button
                 type="button"
-                className="regal-btn subtle"
+                className="regal-btn"
                 onClick={() => setActiveCourse(null)}
               >
                 CLOSE
