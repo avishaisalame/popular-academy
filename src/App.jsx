@@ -6,6 +6,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Academy from './pages/Academy';
 import Courses from './pages/Courses';
+import Team from './pages/Team';
 import Location from './pages/Location';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/about" element={<About />} />
         <Route path="/academy" element={<Academy />} />
         <Route path="/courses" element={<Courses />} />
+        <Route path="/team" element={<Team />} />
         <Route path="/location" element={<Location />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />

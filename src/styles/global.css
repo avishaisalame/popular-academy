@@ -369,6 +369,11 @@ input {
   left: 6%;
 }
 
+.float-team {
+  top: 27%;
+  right: 7%;
+}
+
 .float-israel {
   top: 53%;
   right: 5%;
@@ -394,6 +399,11 @@ input {
     top: 68%;
     left: 19%;
     right: auto;
+  }
+  .float-team {
+    top: 28%;
+    left: auto;
+    right: 21%;
   }
   .float-israel {
     top: 48%;
@@ -922,6 +932,42 @@ input {
   line-height: 1.66;
   color: rgba(247, 246, 242, 0.86);
   margin-bottom: 38px;
+}
+
+/* Team Editorial Roster (ready for future portraits) */
+.team-editorial-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  margin-bottom: 48px;
+  border-top: 1px solid var(--white-hairline);
+}
+
+.team-editorial-item {
+  padding: 26px 8px;
+  border-bottom: 1px solid var(--white-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-editorial-role {
+  font-family: var(--font-regal);
+  font-size: clamp(1.36rem, 2.6vw, 1.68rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.team-editorial-note {
+  font-family: var(--font-regal);
+  font-size: clamp(1.06rem, 2vw, 1.22rem);
+  font-weight: 400;
+  line-height: 1.58;
+  color: rgba(247, 246, 242, 0.74);
+  max-width: 540px;
+  margin: 0 auto;
 }
 
 .regal-actions {

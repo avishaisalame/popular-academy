@@ -79,7 +79,7 @@ export default function Home() {
           />
         </div>
 
-        {/* 5 Asymmetric Clickable Links */}
+        {/* 6 Asymmetric Clickable Links */}
         <Link to="/about" className="hero-float-link float-popular">
           popular
         </Link>
@@ -88,6 +88,9 @@ export default function Home() {
         </Link>
         <Link to="/courses" className="hero-float-link float-courses">
           courses
+        </Link>
+        <Link to="/team" className="hero-float-link float-team">
+          team
         </Link>
         <Link to="/location" className="hero-float-link float-israel">
           israel
