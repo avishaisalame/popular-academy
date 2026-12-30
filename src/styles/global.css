@@ -215,7 +215,7 @@ input {
   object-fit: cover;
   object-position: center 58%;
   transform: scale(1.08);
-  filter: grayscale(100%) contrast(1.08) brightness(0.46) blur(14px);
+  filter: grayscale(100%) contrast(1.08) brightness(0.46) blur(10px);
   user-select: none;
 }
 
@@ -581,7 +581,7 @@ input {
   height: 100%;
   object-fit: cover;
   object-position: center 20%;
-  filter: grayscale(100%) contrast(1.15) brightness(0.24) blur(26px);
+  filter: grayscale(100%) contrast(1.15) brightness(0.24) blur(20px);
   transform: scale(1.12);
   pointer-events: none;
 }
