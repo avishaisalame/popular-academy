@@ -1,13 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Instagram } from 'lucide-react';
+import { useLang } from '../context/LangContext';
 
 export default function LegalFooter() {
+  const { t } = useLang();
   return (
     <footer className="access-footer">
       <div className="footer-credit-row">
         <span>
-          CREATED BY{' '}
+          {t.footer.createdBy}{' '}
           <a
             href="https://www.instagram.com/your_story_wedd/"
             target="_blank"
@@ -26,16 +28,16 @@ export default function LegalFooter() {
           aria-label="Your Story Wedd on Instagram"
         >
           <Instagram size={14} strokeWidth={1.6} />
-          <span>@your_story_wedd</span>
+          <span dir="ltr">@your_story_wedd</span>
         </a>
       </div>
 
       <nav className="footer-legal-row" aria-label="Legal and Accessibility">
-        <Link to="/privacy">Privacy Policy</Link>
+        <Link to="/privacy">{t.footer.privacy}</Link>
         <span aria-hidden="true">·</span>
-        <Link to="/terms">Terms of Use</Link>
+        <Link to="/terms">{t.footer.terms}</Link>
         <span aria-hidden="true">·</span>
-        <Link to="/accessibility">Accessibility</Link>
+        <Link to="/accessibility">{t.footer.accessibility}</Link>
       </nav>
     </footer>
   );

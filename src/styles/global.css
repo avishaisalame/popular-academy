@@ -11,7 +11,7 @@
   --white: #f7f6f2;
   --white-muted: rgba(247, 246, 242, 0.74);
   --white-hairline: rgba(247, 246, 242, 0.3);
-  --font-regal: 'Cormorant Garamond', Georgia, serif;
+  --font-regal: 'Cormorant Garamond', 'Frank Ruhl Libre', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   --ease-regal: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -143,13 +143,13 @@ input {
   left: 0;
   right: 0;
   z-index: 50;
-  padding: clamp(20px, 3vw, 32px) clamp(22px, 4vw, 48px);
+  padding: clamp(18px, 3vw, 30px) clamp(18px, 4vw, 48px);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   pointer-events: none;
-  mix-blend-mode: difference;
-  color: #ffffff;
+  color: var(--white);
 }
 
 .minimal-header > * {
@@ -158,34 +158,116 @@ input {
 
 .minimal-brand {
   font-family: var(--font-regal);
-  font-size: clamp(0.92rem, 2.2vw, 1.18rem);
+  font-size: clamp(0.86rem, 2.2vw, 1.16rem);
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   opacity: 0.96;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
 }
 
-.minimal-nav {
+.minimal-controls {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 3vw, 28px);
+  gap: clamp(12px, 2.4vw, 22px);
+}
+
+/* Bespoke Editorial Sliding Glass Capsule Language Toggle */
+.lang-capsule {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 72px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 999px;
+  border: 0.5px solid rgba(247, 246, 242, 0.34);
+  background: rgba(10, 10, 10, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+}
+
+.lang-capsule-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  height: calc(100% - 4px);
+  border-radius: 999px;
+  background: var(--white);
+  transition: transform 0.38s var(--ease-regal);
+  pointer-events: none;
+}
+
+.lang-capsule.is-he .lang-capsule-thumb {
+  transform: translateX(100%);
+}
+
+.lang-capsule-opt {
+  position: relative;
+  z-index: 2;
+  background: transparent;
+  border: none;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-regal);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(247, 246, 242, 0.72);
+  cursor: pointer;
+  transition: color 0.3s ease;
+  padding: 0;
+}
+
+.lang-capsule-opt.active {
+  color: var(--black);
 }
 
 .minimal-link {
   font-family: var(--font-regal);
-  font-size: 1.05rem;
+  font-size: clamp(0.92rem, 1.9vw, 1.05rem);
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.88;
+  opacity: 0.9;
   background: none;
   border: none;
   cursor: pointer;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
   transition: opacity 0.3s ease;
+  white-space: nowrap;
 }
 
 .minimal-link:hover {
   opacity: 1;
+}
+
+/* Refined Hebrew RTL Typography — never over-spaced */
+html[dir='rtl'] .minimal-link,
+html[dir='rtl'] .hero-float-link,
+html[dir='rtl'] .archive-row,
+html[dir='rtl'] .access-eyebrow,
+html[dir='rtl'] .hairline-label,
+html[dir='rtl'] .access-submit,
+html[dir='rtl'] .regal-btn,
+html[dir='rtl'] .footer-credit-row,
+html[dir='rtl'] .footer-legal-row,
+html[dir='rtl'] .a11y-panel-title {
+  letter-spacing: 0.03em;
+}
+
+html[dir='rtl'] .hero-float-link {
+  font-size: clamp(1.22rem, 1.75vw, 1.44rem);
+}
+
+html[dir='rtl'] .hairline-input[dir='ltr'] {
+  text-align: right;
 }
 
 /* ==========================================================================

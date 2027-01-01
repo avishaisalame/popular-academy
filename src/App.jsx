@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { LangProvider, useLang } from './context/LangContext';
 import Navbar from './components/Navbar';
 import AccessibilityMenu from './components/AccessibilityMenu';
 import Home from './pages/Home';
@@ -22,11 +23,12 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+function AppShell() {
+  const { t } = useLang();
   return (
     <BrowserRouter>
       <a href="#main-content" className="skip-link">
-        Skip to content
+        {t.skip}
       </a>
       <ScrollToTop />
       <Navbar />
@@ -43,5 +45,13 @@ export default function App() {
       </Routes>
       <AccessibilityMenu />
     </BrowserRouter>
+  );
+}
+
+export default function App() {
+  return (
+    <LangProvider>
+      <AppShell />
+    </LangProvider>
   );
 }

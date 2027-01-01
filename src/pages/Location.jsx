@@ -2,23 +2,25 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import LegalFooter from '../components/LegalFooter';
 import { HERO_PHOTO } from '../constants/media';
+import { useLang } from '../context/LangContext';
 
 export default function Location() {
+  const { t } = useLang();
   return (
     <main className="regal-inner-page" id="main-content">
       <img src={HERO_PHOTO} alt="" aria-hidden="true" className="access-bg-blur" />
       <div className="film-grain" />
 
       <div className="regal-inner-content">
-        <p className="access-eyebrow">ISRAEL · STUDIO LOCATION</p>
+        <p className="access-eyebrow">{t.location.eyebrow}</p>
         <h1 className="regal-inner-title">
-          184 Dizengoff St
+          {t.location.line1}
           <br />
-          Tel Aviv
+          {t.location.line2}
         </h1>
 
         <div className="regal-prose">
-          <p>Visits and interviews are by private invitation only.</p>
+          <p>{t.location.note}</p>
         </div>
 
         <div className="regal-actions">
@@ -28,13 +30,13 @@ export default function Location() {
             rel="noopener noreferrer"
             className="regal-btn"
           >
-            OPEN IN MAPS
+            {t.location.openMaps}
           </a>
           <Link to="/#access" className="regal-btn">
-            REQUEST ACCESS
+            {t.common.requestAccess}
           </Link>
           <Link to="/" className="regal-btn subtle">
-            RETURN
+            {t.common.returnHome}
           </Link>
         </div>
       </div>

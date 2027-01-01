@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import LegalFooter from '../components/LegalFooter';
 import { HERO_PHOTO, MOTION_PHOTO } from '../constants/media';
+import { useLang } from '../context/LangContext';
 
 export default function Home() {
+  const { t } = useLang();
   const [form, setForm] = useState({ name: '', phone: '', portfolio: '', consent: false });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -54,7 +56,7 @@ export default function Home() {
       setError(
         err?.message && err.message !== 'Failed to fetch'
           ? `Error: ${err.message}`
-          : 'Unable to send right now. Please try again or email info@yourstory.co.il'
+          : t.access.fallbackError
       );
     } finally {
       setSubmitting(false);
@@ -81,22 +83,22 @@ export default function Home() {
 
         {/* 6 Asymmetric Clickable Links */}
         <Link to="/about" className="hero-float-link float-popular">
-          popular
+          {t.hero.popular}
         </Link>
         <Link to="/academy" className="hero-float-link float-academy">
-          academy
+          {t.hero.academy}
         </Link>
         <Link to="/courses" className="hero-float-link float-courses">
-          courses
+          {t.hero.courses}
         </Link>
         <Link to="/team" className="hero-float-link float-team">
-          team
+          {t.hero.team}
         </Link>
         <Link to="/location" className="hero-float-link float-israel">
-          israel
+          {t.hero.israel}
         </Link>
         <a href="#access" onClick={scrollToContact} className="hero-float-link float-contact">
-          contact
+          {t.hero.contact}
         </a>
       </section>
 
@@ -116,26 +118,26 @@ export default function Home() {
 
           <div className="motion-archive-text">
             <div className="archive-row">
-              <span>POPULAR ACADEMY</span>
-              <span>2027</span>
+              <span>{t.motion.row1Left}</span>
+              <span>{t.motion.row1Right}</span>
             </div>
             <div className="archive-row">
-              <span>PRIVATE TRACK</span>
-              <span>ISRAEL</span>
+              <span>{t.motion.row2Left}</span>
+              <span>{t.motion.row2Right}</span>
             </div>
             <div className="archive-row">
-              <span>CH. 01</span>
-              <span>JAN. 27</span>
-              <span>BY INVITE</span>
+              <span>{t.motion.row3A}</span>
+              <span>{t.motion.row3B}</span>
+              <span>{t.motion.row3C}</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="access-section" id="access" aria-label="Private Application">
+      <section className="access-section" id="access" aria-label={t.access.title}>
         <div className="access-card">
-          <p className="access-eyebrow">JANUARY 2027 — COHORT 01</p>
-          <h2 className="access-title">Private Application</h2>
+          <p className="access-eyebrow">{t.access.eyebrow}</p>
+          <h2 className="access-title">{t.access.title}</h2>
 
           {submitted ? (
             <div className="access-received" role="status">
@@ -147,18 +149,18 @@ export default function Home() {
                   marginBottom: 12,
                 }}
               >
-                Received.
+                {t.access.receivedTitle}
               </p>
               <p
                 style={{
                   fontFamily: 'var(--font-regal)',
                   fontSize: '1.14rem',
                   color: 'var(--white-muted)',
-                  letterSpacing: '0.03em',
+                  letterSpacing: '0.02em',
                   marginBottom: 28,
                 }}
               >
-                Selected applicants will be contacted privately.
+                {t.access.receivedBody}
               </p>
               <button
                 type="button"
@@ -168,13 +170,13 @@ export default function Home() {
                   setForm({ name: '', phone: '', portfolio: '', consent: false });
                 }}
               >
-                SUBMIT ANOTHER
+                {t.access.reset}
               </button>
             </div>
           ) : (
             <form className="access-form" onSubmit={handleSubmit}>
               <label className="hairline-group">
-                <span className="hairline-label">FULL NAME</span>
+                <span className="hairline-label">{t.access.nameLabel}</span>
                 <input
                   type="text"
                   required
@@ -182,31 +184,32 @@ export default function Home() {
                   className="hairline-input"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Your name"
+                  placeholder={t.access.namePlaceholder}
                 />
               </label>
 
               <label className="hairline-group">
-                <span className="hairline-label">PHONE</span>
+                <span className="hairline-label">{t.access.phoneLabel}</span>
                 <input
                   type="tel"
                   required
                   autoComplete="tel"
+                  dir="ltr"
                   className="hairline-input"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  placeholder="+972"
+                  placeholder={t.access.phonePlaceholder}
                 />
               </label>
 
               <label className="hairline-group">
-                <span className="hairline-label">INSTAGRAM / PORTFOLIO</span>
+                <span className="hairline-label">{t.access.portfolioLabel}</span>
                 <input
                   type="text"
                   className="hairline-input"
                   value={form.portfolio}
                   onChange={(e) => setForm({ ...form, portfolio: e.target.value })}
-                  placeholder="@handle or link"
+                  placeholder={t.access.portfolioPlaceholder}
                 />
               </label>
 
@@ -219,9 +222,11 @@ export default function Home() {
                   onChange={(e) => setForm({ ...form, consent: e.target.checked })}
                 />
                 <span>
-                  I agree to the <Link to="/privacy">Privacy Policy</Link> and{' '}
-                  <Link to="/terms">Terms of Use</Link>, and consent to be contacted by POPULAR /
-                  Your Story Wedd regarding my application.
+                  {t.access.consentPrefix}
+                  <Link to="/privacy">{t.access.consentPrivacy}</Link>
+                  {t.access.consentAnd}
+                  <Link to="/terms">{t.access.consentTerms}</Link>
+                  {t.access.consentSuffix}
                 </span>
               </label>
 
@@ -239,7 +244,7 @@ export default function Home() {
               )}
 
               <button type="submit" className="access-submit" disabled={submitting}>
-                {submitting ? 'SENDING...' : 'REQUEST ACCESS'}
+                {submitting ? t.access.sending : t.access.submit}
               </button>
             </form>
           )}

@@ -3,75 +3,22 @@ import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import LegalFooter from '../components/LegalFooter';
 import { MOTION_PHOTO } from '../constants/media';
-
-const COURSES = [
-  {
-    id: 'foundations',
-    title: 'Foundations of Photography',
-    eyebrow: 'PROGRAM BRIEF',
-    summary: [
-      'A focused studio foundation built for emerging photographers ready to master the craft from the ground up.',
-      'We cover manual exposure, reading natural and artificial light, editorial composition, lens language, and decisive framing — transforming technical control into visual instinct.',
-    ],
-  },
-  {
-    id: 'event-photography',
-    title: 'Professional Event Photography',
-    eyebrow: 'FLAGSHIP PROGRAM',
-    summary: [
-      'Our signature studio-to-field track for luxury weddings and high-end events, taught directly from the working house of Your Story Wedd.',
-      'From pre-event creative direction and high-pressure live coverage to culling, monochrome & editorial grading, and real event shadowing alongside senior photographers.',
-    ],
-  },
-  {
-    id: 'event-videography',
-    title: 'Event Videography',
-    eyebrow: 'PROGRAM BRIEF',
-    summary: [
-      'Cinematic event filmmaking built around emotion, rhythm, and understated elegance rather than formulas.',
-      'Covers intentional camera movement, lighting in shifting venues, clean live audio, directing couples effortlessly, and crafting timeless wedding films.',
-    ],
-  },
-  {
-    id: 'ai-short-films',
-    title: 'AI for Short Films',
-    eyebrow: 'PROGRAM BRIEF',
-    summary: [
-      'A forward-looking creative lab exploring next-generation AI cinema tools for visual artists and directors.',
-      'Learn concept development, visual consistency, AI generation pipelines, pacing, sound design, and directing original short films with a luxury editorial eye.',
-    ],
-  },
-  {
-    id: 'event-social',
-    title: 'Event Social Media',
-    eyebrow: 'PROGRAM BRIEF',
-    summary: [
-      'Real-time editorial content creation designed specifically for modern luxury weddings and live productions.',
-      'Master vertical framing, behind-the-scenes storytelling, rapid on-site editing, musical pacing, and delivering elevated reels with immediate impact.',
-    ],
-  },
-  {
-    id: 'film-photography',
-    title: 'Film Photography',
-    eyebrow: 'PROGRAM BRIEF',
-    summary: [
-      'An intimate return to analog craft — slowing down to make every frame deliberate and unmistakable.',
-      'Hands-on guidance in 35mm and medium format cameras, film stocks, light metering, flash on film, and integrating authentic analog texture into event work.',
-    ],
-  },
-];
+import { useLang } from '../context/LangContext';
 
 export default function Courses() {
-  const [activeCourse, setActiveCourse] = useState(null);
+  const { t } = useLang();
+  const [activeId, setActiveId] = useState(null);
+
+  const activeCourse = activeId ? t.courses.items.find((c) => c.id === activeId) : null;
 
   useEffect(() => {
-    if (!activeCourse) return undefined;
+    if (!activeId) return undefined;
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') setActiveCourse(null);
+      if (e.key === 'Escape') setActiveId(null);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeCourse]);
+  }, [activeId]);
 
   return (
     <main className="regal-inner-page" id="main-content">
@@ -79,16 +26,16 @@ export default function Courses() {
       <div className="film-grain" />
 
       <div className="regal-inner-content courses-inner-content">
-        <p className="access-eyebrow">POPULAR ACADEMY · PROGRAMS</p>
-        <h1 className="regal-inner-title">Our Courses.</h1>
+        <p className="access-eyebrow">{t.courses.eyebrow}</p>
+        <h1 className="regal-inner-title">{t.courses.title}</h1>
 
         <ul className="courses-editorial-list">
-          {COURSES.map((course) => (
+          {t.courses.items.map((course) => (
             <li key={course.id} className="course-editorial-item">
               <button
                 type="button"
                 className="course-editorial-trigger"
-                onClick={() => setActiveCourse(course)}
+                onClick={() => setActiveId(course.id)}
               >
                 {course.title}
               </button>
@@ -98,10 +45,10 @@ export default function Courses() {
 
         <div className="regal-actions">
           <Link to="/#access" className="regal-btn">
-            REQUEST ACCESS
+            {t.common.requestAccess}
           </Link>
           <Link to="/" className="regal-btn subtle">
-            RETURN
+            {t.common.returnHome}
           </Link>
         </div>
       </div>
@@ -112,14 +59,14 @@ export default function Courses() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="course-doc-title"
-          onClick={() => setActiveCourse(null)}
+          onClick={() => setActiveId(null)}
         >
           <article className="course-doc-sheet" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="course-doc-close"
-              onClick={() => setActiveCourse(null)}
-              aria-label="Close course brief"
+              onClick={() => setActiveId(null)}
+              aria-label={t.courses.closeAria}
             >
               <X size={20} strokeWidth={1.4} />
             </button>
@@ -139,16 +86,16 @@ export default function Courses() {
               <Link
                 to="/#access"
                 className="regal-btn"
-                onClick={() => setActiveCourse(null)}
+                onClick={() => setActiveId(null)}
               >
-                REQUEST ACCESS
+                {t.common.requestAccess}
               </Link>
               <button
                 type="button"
                 className="regal-btn"
-                onClick={() => setActiveCourse(null)}
+                onClick={() => setActiveId(null)}
               >
-                CLOSE
+                {t.courses.close}
               </button>
             </div>
           </article>
